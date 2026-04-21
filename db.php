@@ -1,8 +1,11 @@
 <?php
-$host = 'localhost';
-$db   = 'school_db';
-$user = 'root';
-$pass = '';
+$host = getenv('DB_HOST') ?: 'localhost';
+$db = getenv('DB_NAME') ?: 'school_db';
+$user = getenv('DB_USER') ?: 'root';
+$pass = getenv('DB_PASS');
+if ($pass === false) {
+    $pass = '';
+}
 $char = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$char";
@@ -15,6 +18,7 @@ $options = [
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (PDOException $e) {
-    die("Connection failed: " . $e->getMessage());
+    error_log('Database connection failed: ' . $e->getMessage());
+    http_response_code(500);
+    exit('Unable to connect to the database.');
 }
-?>
