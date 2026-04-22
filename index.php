@@ -75,7 +75,7 @@ $courses = (int) $cStmt->fetch()['c'];
               <a class="action-btn edit" href="edit.php?id=<?= $s['id'] ?>">✏ Edit</a>
               <a class="action-btn delete"
                  href="delete.php?id=<?= $s['id'] ?>"
-                 onclick="return confirm('Delete <?= htmlspecialchars(addslashes($s['name'])) ?>?')">✕ Delete</a>
+                 onclick="return confirm('Are you sure you want to delete this student?')">✕ Delete</a>
             </div>
           </td>
         </tr>
