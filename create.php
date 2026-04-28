@@ -1,5 +1,16 @@
 <?php
 require 'db.php';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<?php
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $name = $_POST['name'];
@@ -10,14 +21,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt = $pdo->prepare($sql);
     
     if ($stmt->execute(['name' => $name, 'email' => $email, 'course' => $course])) {
-        echo "Student added successfully!";
+        header('Location: index.php');
+        exit;
     }
 }
 ?>
 
+<h1>Add Student</h1>
+<p><a href="index.php">Back to List</a></p>
 <form method="POST">
     <input type="text" name="name" placeholder="Full Name" required>
     <input type="email" name="email" placeholder="Email" required>
     <input type="text" name="course" placeholder="Course" required>
     <button type="submit">Add Student</button>
 </form>
+</body>
+</html>
