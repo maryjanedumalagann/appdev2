@@ -5,6 +5,8 @@ $stmt = $pdo->query("SELECT * FROM students");
 $students = $stmt->fetchAll();
 ?>
 
+<h1>Student List</h1>
+<p><a href="create.php">Add New Student</a></p>
 <table border="1">
     <tr>
         <th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Actions</th>
